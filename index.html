@@ -61,7 +61,113 @@
         }
 
         /* ======================================================
-       1. ABERTURA EM TELA CHEIA (ÚNICA FOTO DO CONVITE)
+           EFEITO DE ABRIR PARA OS LADOS (ABAS + SELO VERDE)
+           ====================================================== */
+        body.trava-scroll {
+            overflow: hidden;
+            height: 100dvh;
+        }
+
+        .capa-abertura {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .aba-lateral {
+            width: 50%;
+            height: 100%;
+            background-color: var(--papel-fundo);
+            background-image:
+                radial-gradient(rgba(82, 112, 60, 0.08) 1px, transparent 0),
+                radial-gradient(rgba(51, 51, 51, 0.05) 1px, transparent 0);
+            background-size: 26px 26px, 41px 41px;
+            transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+            will-change: transform;
+        }
+
+        .aba-esquerda {
+            border-right: 1px solid rgba(58, 82, 41, 0.18);
+            box-shadow: 4px 0 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .aba-direita {
+            border-left: 1px solid rgba(58, 82, 41, 0.18);
+            box-shadow: -4px 0 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .capa-abertura.aberta .aba-esquerda {
+            transform: translateX(-100%);
+        }
+
+        .capa-abertura.aberta .aba-direita {
+            transform: translateX(100%);
+        }
+
+        .selo-centro {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        .capa-abertura.aberta .selo-centro {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.75);
+        }
+
+        .selo-cera {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 30%, #6d8d54 0%, var(--verde-musgo) 55%, var(--verde-escuro) 100%);
+            border: 3px solid rgba(255, 255, 255, 0.25);
+            box-shadow:
+                0 10px 26px rgba(58, 82, 41, 0.38),
+                inset 0 2px 6px rgba(255, 255, 255, 0.3),
+                inset 0 -4px 10px rgba(25, 38, 17, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f3f2ee;
+            font-size: 2rem;
+            animation: pulsarSelo 2.2s ease-in-out infinite;
+        }
+
+        .selo-texto {
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--grafite);
+            background-color: rgba(243, 242, 238, 0.9);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        @keyframes pulsarSelo {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.06);
+            }
+        }
+
+        /* ======================================================
+1. ABERTURA EM TELA CHEIA (ÚNICA FOTO DO CONVITE)
        ====================================================== */
         .hero {
             position: relative;
@@ -186,7 +292,7 @@
         }
 
         /* ======================================================
-       2. CORPO DO CONVITE (PAPEL TEXTURIZADO + MOLDURA + FLORES)
+2. CORPO DO CONVITE (PAPEL TEXTURIZADO + MOLDURA + FLORES)
        ====================================================== */
         .convite-section {
             position: relative;
@@ -289,7 +395,7 @@
         }
 
         /* ======================================================
-       3. BLOCOS DE TEXTO QUE SURGEM AO ROLAR
+3. BLOCOS DE TEXTO QUE SURGEM AO ROLAR
        ====================================================== */
         .reveal {
             text-align: center;
@@ -327,7 +433,7 @@
         }
 
         /* ======================================================
-       4. O PEDIDO E O BOTÃO EM VERDE SELO DE CERA
+4. O PEDIDO E O BOTÃO EM VERDE SELO DE CERA
        ====================================================== */
         .pedido-area {
             margin-top: 3.2rem;
@@ -479,7 +585,17 @@
     </style>
 </head>
 
-<body>
+<body class="trava-scroll">
+
+    <!-- EFEITO DE CONVITE ABRINDO PARA OS LADOS -->
+    <div class="capa-abertura" id="capaAbertura" role="button" aria-label="Abrir convite">
+        <div class="aba-lateral aba-esquerda"></div>
+        <div class="aba-lateral aba-direita"></div>
+        <div class="selo-centro">
+            <div class="selo-cera">&#9829;</div>
+            <span class="selo-texto">Toque para abrir</span>
+        </div>
+    </div>
 
     <!-- 1. ABERTURA COM A FOTO DO CASAL (ÚNICA FOTO DA PÁGINA) -->
     <header class="hero">
@@ -488,7 +604,7 @@
 
         <div class="hero-content">
             <p class="hero-tag">Convite Especial</p>
-            <h1 class="hero-title" id="saudacao-nome">Olá, pessoa especial</h1>
+            <h1 class="hero-title" id="saudacao-nome">Olá, Rafael</h1>
             <p class="hero-subtitle">Guardamos um lugar único para você no dia mais feliz das nossas vidas.</p>
 
             <a href="#convite" class="scroll-hint">
@@ -570,7 +686,7 @@
                 <h2 class="titulo-verde">Convite Especial</h2>
                 <div class="coracoes-linha">
                     <span>&#9829;</span>
-                    <span>Para alguém inesquecível</span>
+                    <span>Para alguém Muito Especial</span>
                     <span>&#9829;</span>
                 </div>
             </div>
@@ -605,7 +721,7 @@
                     Estamos prestes a dizer o "Sim" mais importante das nossas vidas...
                 </p>
                 <p class="texto-carinho">
-                    E ao imaginar o nosso altar, tivemos certeza absoluta de que esse sonho só estará completo com você
+                    Ao nos imaginarmos no altar, tivemos certeza absoluta de que esse sonho estará completo com você
                     bem pertinho de nós, abençoando a nossa união.
                 </p>
             </section>
@@ -629,13 +745,12 @@
                     </p>
 
                     <div class="info-evento">
-                        <p><strong>Data:</strong> 07/12/2026</p>
-                        <p><strong>Local:</strong> A confirmar / Espaço do Casamento</p>
-                        <p><strong>Paleta sugerida:</strong> Tons de Verde Oliva</p>
+                        <p><strong>Data:</strong> 21/03/2027</p>
+                        <p><strong>Local:</strong> Mansão Tavares / P. Alta Norte</p>
+                        <p><strong>Paleta de cores/Padrinhos:</strong> Tons de Verde Oliva</p>
                         <div class="paleta-dots">
-                            <span class="dot" style="background:#3a5229;"></span>
-                            <span class="dot" style="background:#52703c;"></span>
-                            <span class="dot" style="background:#7e9a67;"></span>
+                            <span class="dot" style="background:#d3d3d3;"></span>
+                            <span class="dot" style="background:#556242;"></span>
                         </div>
                     </div>
 
@@ -648,7 +763,7 @@
             <!-- ASSINATURA (EDITE OS NOMES E A DATA AQUI) -->
             <footer class="rodape-noivos reveal">
                 <span>Com todo o nosso amor,</span>
-                <strong>Lucas &amp; Lu</strong>
+                <strong>Lucas &amp; Luana</strong>
                 <p class="data-final">07/12/26</p>
             </footer>
 
@@ -659,6 +774,16 @@
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
     <script>
+        // Efeito das abas abrindo para os lados ao tocar
+        const capaAbertura = document.getElementById("capaAbertura");
+        capaAbertura.addEventListener("click", () => {
+            capaAbertura.classList.add("aberta");
+            document.body.classList.remove("trava-scroll");
+            setTimeout(() => {
+                capaAbertura.style.display = "none";
+            }, 1300);
+        });
+
         // ======================================================
         // CONFIGURAÇÃO RÁPIDA (COLOQUE SEU WHATSAPP AQUI)
         // ======================================================
