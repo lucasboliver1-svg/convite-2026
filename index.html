@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Convite Especial</title>
+
+    <!-- Pré-visualização caso o link seja compartilhado -->
+    <meta property="og:title" content="Convite Especial" />
+    <meta property="og:description" content="Temos um pedido muito importante para fazer a você..." />
+    <meta property="og:image" content="foto-casal.jpg" />
+    <meta property="og:type" content="website" />
+
+    <!-- Fontes escolhidas para harmonizar com a caligrafia do envelope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* ======================================================
+       PALETA EXTRAÍDA DO SEU ENVELOPE
+       ====================================================== */
+        :root {
+            --papel-fundo: #f3f2ee;
+            /* Off-white texturizado do fundo */
+            --papel-creme: #eae6db;
+            /* Tom do envelope fechado */
+            --verde-musgo: #52703c;
+            /* Verde de "Convite Especial" e do selo */
+            --verde-escuro: #3a5229;
+            /* Sombra profunda do selo de cera */
+            --verde-claro: #7e9a67;
+            /* Verde folha suave para as flores */
+            --grafite: #333333;
+            /* Linhas, corações e títulos secundários */
+            --texto: #454545;
+            /* Texto corrido */
+            --texto-suave: #6b6b66;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--papel-fundo);
+            color: var(--texto);
+            overflow-x: hidden;
+            line-height: 1.75;
+        }
+
+        /* ======================================================
+       1. ABERTURA EM TELA CHEIA (ÚNICA FOTO DO CONVITE)
+       ====================================================== */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100dvh;
+            /* Preenche 100% da tela real do celular */
+            min-height: 580px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            text-align: center;
+            padding: 2.5rem 1.6rem 3.5rem;
+            overflow: hidden;
+            background-color: #22291d;
+        }
+
+        .hero-photo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 25%;
+            /* Centraliza bem os rostos */
+            z-index: 1;
+            animation: zoomLento 14s ease-out forwards;
+        }
+
+        @keyframes zoomLento {
+            from {
+                transform: scale(1.08);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+
+        /* Degradê suave sobre a foto para garantir 100% de leitura das letras */
+        .hero-gradient {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: linear-gradient(to bottom,
+                    rgba(24, 30, 20, 0.18) 0%,
+                    rgba(24, 30, 20, 0.32) 45%,
+                    rgba(24, 32, 19, 0.82) 82%,
+                    rgba(24, 32, 19, 0.96) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            color: #ffffff;
+            max-width: 440px;
+            animation: surgirSuave 1.2s ease-out;
+        }
+
+        .hero-tag {
+            font-size: 0.72rem;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: #dce6d3;
+            margin-bottom: 0.7rem;
+            font-weight: 500;
+        }
+
+        .hero-title {
+            font-family: 'Alex Brush', cursive;
+            font-size: clamp(3rem, 12vw, 4.3rem);
+            font-weight: 400;
+            line-height: 1.08;
+            color: #ffffff;
+            text-shadow: 0 3px 16px rgba(0, 0, 0, 0.45);
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.92);
+            margin-bottom: 2.2rem;
+        }
+
+        .scroll-hint {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: #dce6d3;
+            text-decoration: none;
+            font-size: 0.7rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            animation: flutuar 2.2s ease-in-out infinite;
+        }
+
+        @keyframes flutuar {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(7px);
+            }
+        }
+
+        @keyframes surgirSuave {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ======================================================
+       2. CORPO DO CONVITE (PAPEL TEXTURIZADO + MOLDURA + FLORES)
+       ====================================================== */
+        .convite-section {
+            position: relative;
+            width: 100%;
+            padding: 2.4rem 1.1rem 4rem;
+            background-color: var(--papel-fundo);
+            /* Efeito sutil de papel artesanal pontilhado igual ao envelope */
+            background-image:
+                radial-gradient(rgba(82, 112, 60, 0.08) 1px, transparent 0),
+                radial-gradient(rgba(51, 51, 51, 0.05) 1px, transparent 0);
+            background-size: 26px 26px, 41px 41px;
+            background-position: 0 0, 13px 17px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .papel-card {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            padding: 4.5rem 1.8rem 4rem;
+            background-color: rgba(255, 255, 255, 0.45);
+            overflow: hidden;
+        }
+
+        /* Moldura fina em L igual à arte do seu envelope */
+        .moldura-topo {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            width: 58%;
+            height: 150px;
+            border-top: 1.3px solid var(--grafite);
+            border-left: 1.3px solid var(--grafite);
+            pointer-events: none;
+            opacity: 0.75;
+        }
+
+        .moldura-base {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            width: 58%;
+            height: 150px;
+            border-bottom: 1.3px solid var(--grafite);
+            border-right: 1.3px solid var(--grafite);
+            pointer-events: none;
+            opacity: 0.75;
+        }
+
+        /* Arranjos florais botânicos */
+        .flor-topo {
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            width: 155px;
+            height: 155px;
+            pointer-events: none;
+        }
+
+        .flor-base {
+            position: absolute;
+            bottom: -8px;
+            left: -10px;
+            width: 155px;
+            height: 155px;
+            transform: rotate(180deg);
+            pointer-events: none;
+        }
+
+        .ramo-central {
+            display: block;
+            width: 110px;
+            margin: 0 auto 1.2rem;
+        }
+
+        .cabecalho-papel {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .titulo-verde {
+            font-family: 'Alex Brush', cursive;
+            font-size: clamp(2.8rem, 11vw, 3.6rem);
+            color: var(--verde-musgo);
+            font-weight: 400;
+            line-height: 1.15;
+        }
+
+        .coracoes-linha {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 0.6rem;
+            color: var(--grafite);
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* ======================================================
+       3. BLOCOS DE TEXTO QUE SURGEM AO ROLAR
+       ====================================================== */
+        .reveal {
+            text-align: center;
+            margin: 3rem 0;
+            opacity: 0;
+            transform: translateY(34px);
+            transition: opacity 0.95s ease-out, transform 0.95s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .frase-destaque {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.48rem;
+            font-style: italic;
+            color: var(--grafite);
+            line-height: 1.5;
+        }
+
+        .texto-carinho {
+            font-size: 0.94rem;
+            color: var(--texto-suave);
+            margin-top: 0.85rem;
+            padding: 0 0.3rem;
+        }
+
+        .divisor-floral {
+            display: block;
+            width: 95px;
+            margin: 2.2rem auto;
+            opacity: 0.85;
+        }
+
+        /* ======================================================
+       4. O PEDIDO E O BOTÃO EM VERDE SELO DE CERA
+       ====================================================== */
+        .pedido-area {
+            margin-top: 3.2rem;
+            padding: 2.2rem 1rem;
+            background-color: var(--papel-creme);
+            border-radius: 6px;
+            border: 1px solid rgba(82, 112, 60, 0.22);
+            box-shadow: 0 10px 28px rgba(58, 82, 41, 0.08);
+        }
+
+        .pedido-pre {
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--grafite);
+            margin-bottom: 0.6rem;
+            font-weight: 500;
+        }
+
+        .pedido-titulo {
+            font-family: 'Alex Brush', cursive;
+            font-size: clamp(2.5rem, 10vw, 3.3rem);
+            color: var(--verde-musgo);
+            line-height: 1.15;
+            font-weight: 400;
+            margin-bottom: 1.8rem;
+        }
+
+        .btn-aceito {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 280px;
+            padding: 1.05rem 1.8rem;
+            background: linear-gradient(145deg, var(--verde-musgo) 0%, var(--verde-escuro) 100%);
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(58, 82, 41, 0.32);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-aceito:active {
+            transform: scale(0.96);
+        }
+
+        /* Cartão revelado após o clique */
+        .confirmacao-box {
+            display: none;
+            margin-top: 1.8rem;
+            padding: 1.6rem 1.2rem;
+            background-color: #ffffff;
+            border-radius: 6px;
+            border: 1px solid rgba(82, 112, 60, 0.25);
+            animation: surgirSuave 0.75s ease-out;
+        }
+
+        .confirmacao-box.show {
+            display: block;
+        }
+
+        .confirmacao-titulo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--verde-musgo);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-evento {
+            margin: 1.2rem 0;
+            padding: 0.95rem;
+            background-color: var(--papel-fundo);
+            border-radius: 4px;
+            font-size: 0.86rem;
+            color: var(--grafite);
+        }
+
+        .info-evento p {
+            margin: 0.3rem 0;
+        }
+
+        .paleta-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 0.7rem;
+        }
+
+        .dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+        }
+
+        .btn-zap {
+            display: inline-block;
+            margin-top: 0.8rem;
+            padding: 0.9rem 1.5rem;
+            background-color: var(--verde-musgo);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            box-shadow: 0 6px 16px rgba(82, 112, 60, 0.28);
+        }
+
+        .rodape-noivos {
+            margin-top: 3.2rem;
+            text-align: center;
+            color: var(--grafite);
+        }
+
+        .rodape-noivos span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--texto-suave);
+        }
+
+        .rodape-noivos strong {
+            display: block;
+            font-family: 'Alex Brush', cursive;
+            font-size: 2.3rem;
+            font-weight: 400;
+            color: var(--verde-musgo);
+            margin-top: 0.2rem;
+        }
+
+        .data-final {
+            margin-top: 0.4rem;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            font-weight: 600;
+            color: var(--grafite);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. ABERTURA COM A FOTO DO CASAL (ÚNICA FOTO DA PÁGINA) -->
+    <header class="hero">
+        <img src="foto-casal.jpg" alt="Foto dos Noivos" class="hero-photo" />
+        <div class="hero-gradient"></div>
+
+        <div class="hero-content">
+            <p class="hero-tag">Convite Especial</p>
+            <h1 class="hero-title" id="saudacao-nome">Olá, pessoa especial</h1>
+            <p class="hero-subtitle">Guardamos um lugar único para você no dia mais feliz das nossas vidas.</p>
+
+            <a href="#convite" class="scroll-hint">
+                <span>Role para ler</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M6 9l6 6 6-6" />
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. CORPO DO CONVITE (SEM FOTOS — APENAS PAPEL, FLORES E TEXTOS) -->
+    <main class="convite-section" id="convite">
+        <article class="papel-card">
+
+            <!-- Linhas minimalistas iguais ao seu envelope -->
+            <div class="moldura-topo"></div>
+            <div class="moldura-base"></div>
+
+            <!-- Arranjo Floral Superior Direito (Verde Musgo + Flores Brancas/Creme) -->
+            <svg class="flor-topo" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Ramos finos -->
+                <path d="M188 18 C145 45, 110 82, 72 145" stroke="#3a5229" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M170 42 C132 32, 95 40, 62 62" stroke="#52703c" stroke-width="1.4" stroke-linecap="round" />
+                <!-- Folhas em tons de verde musgo/sálvia -->
+                <path d="M138 52 C125 32, 140 16, 158 28 C154 42, 146 48, 138 52 Z" fill="#52703c" />
+                <path d="M122 78 C98 72, 92 52, 112 46 C122 58, 124 68, 122 78 Z" fill="#7e9a67" />
+                <path d="M105 98 C126 105, 136 90, 124 76 C112 82, 108 90, 105 98 Z" fill="#52703c" />
+                <path d="M90 120 C70 112, 68 94, 86 90 C94 102, 94 112, 90 120 Z" fill="#7e9a67" />
+                <path d="M84 52 C74 36, 86 24, 100 34 C96 44, 90 49, 84 52 Z" fill="#9eb48c" />
+                <!-- Flor Principal Delicada -->
+                <g transform="translate(132, 68)">
+                    <circle cx="0" cy="-12" r="10" fill="#ffffff" stroke="#7e9a67" stroke-width="1" />
+                    <circle cx="11" cy="-3" r="10" fill="#faf8f2" stroke="#7e9a67" stroke-width="1" />
+                    <circle cx="7" cy="10" r="10" fill="#ffffff" stroke="#7e9a67" stroke-width="1" />
+                    <circle cx="-7" cy="10" r="10" fill="#faf8f2" stroke="#7e9a67" stroke-width="1" />
+                    <circle cx="-11" cy="-3" r="10" fill="#ffffff" stroke="#7e9a67" stroke-width="1" />
+                    <circle cx="0" cy="0" r="5" fill="#52703c" />
+                    <circle cx="0" cy="0" r="2" fill="#eae6db" />
+                </g>
+                <!-- Botão de flor menor -->
+                <g transform="translate(88, 72) scale(0.65)">
+                    <circle cx="0" cy="-10" r="9" fill="#ffffff" stroke="#52703c" stroke-width="1" />
+                    <circle cx="9" cy="4" r="9" fill="#faf8f2" stroke="#52703c" stroke-width="1" />
+                    <circle cx="-9" cy="4" r="9" fill="#ffffff" stroke="#52703c" stroke-width="1" />
+                    <circle cx="0" cy="0" r="4" fill="#52703c" />
+                </g>
+            </svg>
+
+            <!-- Arranjo Floral Inferior Esquerdo -->
+            <svg class="flor-base" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M188 18 C145 45, 110 82, 72 145" stroke="#3a5229" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M138 52 C125 32, 140 16, 158 28 C154 42, 146 48, 138 52 Z" fill="#52703c" />
+                <path d="M122 78 C98 72, 92 52, 112 46 C122 58, 124 68, 122 78 Z" fill="#7e9a67" />
+                <path d="M105 98 C126 105, 136 90, 124 76 C112 82, 108 90, 105 98 Z" fill="#52703c" />
+                <path d="M90 120 C70 112, 68 94, 86 90 C94 102, 94 112, 90 120 Z" fill="#7e9a67" />
+                <g transform="translate(132, 68)">
+                    <circle cx="0" cy="-12" r="10" fill="#ffffff" stroke="#7e9a67" stroke-width="1" />
+                    <circle cx="11" cy="-3" r="10" fill="#faf8f2" stroke="#7e9a67" stroke-width="1" />
+                    <circle cx="7" cy="10" r="10" fill="#ffffff" stroke="#7e9a67" stroke-width="1" />
+                    <circle cx="-7" cy="10" r="10" fill="#faf8f2" stroke="#7e9a67" stroke-width="1" />
+                    <circle cx="-11" cy="-3" r="10" fill="#ffffff" stroke="#7e9a67" stroke-width="1" />
+                    <circle cx="0" cy="0" r="5" fill="#52703c" />
+                    <circle cx="0" cy="0" r="2" fill="#eae6db" />
+                </g>
+            </svg>
+
+            <!-- Ramo em traço fino no topo (inspirado no topo do envelope) -->
+            <div class="cabecalho-papel reveal">
+                <svg class="ramo-central" viewBox="0 0 140 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 24 C45 14, 92 14, 128 28" stroke="#333333" stroke-width="1.3" stroke-linecap="round" />
+                    <path d="M35 18 C28 8, 40 4, 48 15" stroke="#333333" stroke-width="1.2" fill="none" />
+                    <path d="M56 15 C54 4, 68 3, 72 15" stroke="#333333" stroke-width="1.2" fill="none" />
+                    <path d="M82 16 C86 5, 99 8, 95 19" stroke="#333333" stroke-width="1.2" fill="none" />
+                    <path d="M44 20 C38 30, 50 33, 56 21" stroke="#333333" stroke-width="1.2" fill="none" />
+                    <path d="M70 19 C68 31, 82 32, 85 20" stroke="#333333" stroke-width="1.2" fill="none" />
+                </svg>
+
+                <h2 class="titulo-verde">Convite Especial</h2>
+                <div class="coracoes-linha">
+                    <span>&#9829;</span>
+                    <span>Para alguém inesquecível</span>
+                    <span>&#9829;</span>
+                </div>
+            </div>
+
+            <!-- BLOCO 1 -->
+            <section class="reveal">
+                <p class="frase-destaque">
+                    "Existem pessoas que entram na nossa vida e tornam cada capítulo muito mais bonito e leve..."
+                </p>
+            </section>
+
+            <!-- Divisor com folhinhas verdes -->
+            <svg class="divisor-floral reveal" viewBox="0 0 140 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="6" y1="12" x2="54" y2="12" stroke="#7e9a67" stroke-width="1" />
+                <line x1="86" y1="12" x2="134" y2="12" stroke="#7e9a67" stroke-width="1" />
+                <path d="M70 3 C75 8, 75 16, 70 21 C65 16, 65 8, 70 3 Z" fill="#52703c" />
+                <path d="M60 12 C63 8, 67 8, 69 12 C67 16, 63 16, 60 12 Z" fill="#7e9a67" />
+                <path d="M80 12 C77 8, 73 8, 71 12 C73 16, 77 16, 80 12 Z" fill="#7e9a67" />
+            </svg>
+
+            <!-- BLOCO 2 -->
+            <section class="reveal">
+                <p class="texto-carinho">
+                    Olhando para a nossa história, percebemos o quanto somos abençoados por caminhar ao lado de quem
+                    torce, acolhe e celebra cada conquista nossa de coração aberto.
+                </p>
+            </section>
+
+            <!-- BLOCO 3 -->
+            <section class="reveal">
+                <p class="frase-destaque">
+                    Estamos prestes a dizer o "Sim" mais importante das nossas vidas...
+                </p>
+                <p class="texto-carinho">
+                    E ao imaginar o nosso altar, tivemos certeza absoluta de que esse sonho só estará completo com você
+                    bem pertinho de nós, abençoando a nossa união.
+                </p>
+            </section>
+
+            <!-- BLOCO 4: O GRANDE PEDIDO -->
+            <section class="reveal pedido-area">
+                <p class="pedido-pre">Por isso, queremos perguntar</p>
+                <h3 class="pedido-titulo" id="texto-pedido">
+                    Aceita ser nosso Padrinho?
+                </h3>
+
+                <button class="btn-aceito" id="btnAceito" type="button">
+                    Sim, eu aceito!
+                </button>
+
+                <!-- REVELADO APÓS O CLIQUE -->
+                <div class="confirmacao-box" id="confirmacaoBox">
+                    <h4 class="confirmacao-titulo">Que felicidade imensa!</h4>
+                    <p class="texto-carinho" style="margin-top: 0;">
+                        Obrigado por aceitar fazer parte desse momento tão especial ao nosso lado no altar.
+                    </p>
+
+                    <div class="info-evento">
+                        <p><strong>Data:</strong> 07/12/2026</p>
+                        <p><strong>Local:</strong> A confirmar / Espaço do Casamento</p>
+                        <p><strong>Paleta sugerida:</strong> Tons de Verde Oliva</p>
+                        <div class="paleta-dots">
+                            <span class="dot" style="background:#3a5229;"></span>
+                            <span class="dot" style="background:#52703c;"></span>
+                            <span class="dot" style="background:#7e9a67;"></span>
+                        </div>
+                    </div>
+
+                    <a href="#" id="linkWhatsApp" class="btn-zap" target="_blank" rel="noopener">
+                        Enviar minha resposta no WhatsApp
+                    </a>
+                </div>
+            </section>
+
+            <!-- ASSINATURA (EDITE OS NOMES E A DATA AQUI) -->
+            <footer class="rodape-noivos reveal">
+                <span>Com todo o nosso amor,</span>
+                <strong>Lucas &amp; Lu</strong>
+                <p class="data-final">07/12/26</p>
+            </footer>
+
+        </article>
+    </main>
+
+    <!-- Confetes leves via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // ======================================================
+        // CONFIGURAÇÃO RÁPIDA (COLOQUE SEU WHATSAPP AQUI)
+        // ======================================================
+        const TELEFONE_WHATSAPP = "5561999999999"; // 55 + DDD + número (apenas dígitos)
+
+        // Personalização dinâmica via URL:
+        // ?nome=Carlos&tipo=padrinho
+        // ?nome=Ana&tipo=madrinha
+        // ?nome=Carlos e Ana&tipo=padrinhos
+        const params = new URLSearchParams(window.location.search);
+        const nome = params.get("nome");
+        const tipo = (params.get("tipo") || "padrinho").toLowerCase();
+
+        const saudacaoEl = document.getElementById("saudacao-nome");
+        const pedidoEl = document.getElementById("texto-pedido");
+
+        if (nome) {
+            saudacaoEl.textContent = `Olá, ${nome}!`;
+        }
+
+        let papelTexto = "nosso Padrinho";
+        if (tipo === "madrinha") {
+            papelTexto = "nossa Madrinha";
+        } else if (tipo === "padrinhos") {
+            papelTexto = "nossos Padrinhos";
+        }
+        pedidoEl.textContent = `Aceita ser ${papelTexto}?`;
+
+        // Animação suave das letras conforme o padrinho rola a página
+        const elementos = document.querySelectorAll(".reveal");
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.18 }
+        );
+        elementos.forEach((el) => observer.observe(el));
+
+        // Ação do botão "Sim, eu aceito!"
+        const btnAceito = document.getElementById("btnAceito");
+        const confirmacaoBox = document.getElementById("confirmacaoBox");
+        const linkWhatsApp = document.getElementById("linkWhatsApp");
+
+        btnAceito.addEventListener("click", () => {
+            if (typeof confetti === "function") {
+                confetti({
+                    particleCount: 95,
+                    spread: 75,
+                    origin: { y: 0.72 },
+                    colors: ["#52703c", "#3a5229", "#7e9a67", "#eae6db", "#ffffff"]
+                });
+            }
+
+            const inicioMsg = nome ? `Oi! Aqui é ${nome}. ` : "Oi! ";
+            const mensagem = `${inicioMsg}Acabei de abrir o convite e SIM, aceito com todo carinho ser ${papelTexto} de vocês!`;
+            linkWhatsApp.href = `https://wa.me/${TELEFONE_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
+
+            btnAceito.textContent = "Convite Aceito!";
+            btnAceito.style.opacity = "0.85";
+            confirmacaoBox.classList.add("show");
+
+            setTimeout(() => {
+                confirmacaoBox.scrollIntoView({ behavior: "smooth", block: "center" });
+            }, 200);
+        });
+    </script>
+</body>
+
+</html>
