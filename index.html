@@ -604,8 +604,8 @@
 
         <div class="hero-content">
             <p class="hero-tag">Convite Especial</p>
-            <h1 class="hero-title" id="saudacao-nome">Olá, Rafael</h1>
-            <p class="hero-subtitle">Guardamos um lugar único para você no dia mais feliz das nossas vidas.</p>
+            <h1 class="hero-title" id="saudacao-nome">Olá, Rafael e Érica</h1>
+            <p class="hero-subtitle">Guardamos um lugar único para vocês no dia mais feliz das nossas vidas.</p>
 
             <a href="#convite" class="scroll-hint">
                 <span>Role para ler</span>
@@ -686,7 +686,7 @@
                 <h2 class="titulo-verde">Convite Especial</h2>
                 <div class="coracoes-linha">
                     <span>&#9829;</span>
-                    <span>Para alguém Muito Especial</span>
+                    <span>Para pessoas mais que Especiais</span>
                     <span>&#9829;</span>
                 </div>
             </div>
@@ -721,7 +721,7 @@
                     Estamos prestes a dizer o "Sim" mais importante das nossas vidas...
                 </p>
                 <p class="texto-carinho">
-                    Ao nos imaginarmos no altar, tivemos certeza absoluta de que esse sonho estará completo com você
+                    Ao nos imaginarmos no altar, tivemos certeza absoluta de que esse sonho estará completo com vocês
                     bem pertinho de nós, abençoando a nossa união.
                 </p>
             </section>
@@ -730,24 +730,38 @@
             <section class="reveal pedido-area">
                 <p class="pedido-pre">Por isso, queremos perguntar</p>
                 <h3 class="pedido-titulo" id="texto-pedido">
-                    Aceita ser nosso Padrinho?
+                    Aceitam ser nossos Padrinhos ?
                 </h3>
 
                 <button class="btn-aceito" id="btnAceito" type="button">
-                    Sim, eu aceito!
+                    Sim, aceitamos!
                 </button>
 
                 <!-- REVELADO APÓS O CLIQUE -->
                 <div class="confirmacao-box" id="confirmacaoBox">
                     <h4 class="confirmacao-titulo">Que felicidade imensa!</h4>
                     <p class="texto-carinho" style="margin-top: 0;">
-                        Obrigado por aceitar fazer parte desse momento tão especial ao nosso lado no altar.
+                        Obrigado por aceitarem fazer parte desse momento tão especial ao nosso lado no altar.
                     </p>
 
                     <div class="info-evento">
                         <p><strong>Data:</strong> 21/03/2027</p>
                         <p><strong>Local:</strong> Mansão Tavares / P. Alta Norte</p>
-                        <p><strong>Paleta de cores/Padrinhos:</strong> Tons de Verde Oliva</p>
+                        <p><strong>Madrinhas:</strong> Sabemos que você ficará linda em qualquer modelo! Escolha o que
+                            for mais confortável para você, mas sugerimos um vestido longo na paleta verde-oliva. Seguem
+                            algumas opções:
+                        </p>
+                        <div class="paleta-dots">
+                            <span class="dot" style="background:#616e4e;"></span>
+                            <span class="dot" style="background:#556242;"></span>
+                            <span class="dot" style="background:#94a678;"></span>
+                            <span class="dot" style="background:#9caf88;"></span>
+                        </div>
+                        <p><strong>Padrinhos:</strong> Você também faz parte desse momento especial! Nossa sugestão é
+                            camisa
+                            social branca, calça cinza-claro e gravata na paleta verde-oliva, de preferência
+                            combinando com o tom do vestido. Se quiser, fique à vontade para usar o terno completo
+                            cinza-claro.</p>
                         <div class="paleta-dots">
                             <span class="dot" style="background:#d3d3d3;"></span>
                             <span class="dot" style="background:#556242;"></span>
@@ -810,7 +824,7 @@
         } else if (tipo === "padrinhos") {
             papelTexto = "nossos Padrinhos";
         }
-        pedidoEl.textContent = `Aceita ser ${papelTexto}?`;
+        //pedidoEl.textContent = `Aceita ser ${papelTexto}?`;
 
         // Animação suave das letras conforme o padrinho rola a página
         const elementos = document.querySelectorAll(".reveal");
